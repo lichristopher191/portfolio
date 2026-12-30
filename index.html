@@ -1,283 +1,199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Christopher Li — Product Designer & Front-End Developer</title>
-  <meta
-    name="description"
-    content="Christopher Li is a product designer and front-end developer at UC Irvine, building AI-driven, human-centered digital products."
-  >
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="css/style.css?v=11">
-
-  <link
-    rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B1A17'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23F6F3EC' font-family='Georgia,serif'%3EC%3C/text%3E%3C/svg%3E"
-  >
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chris Li — Designer & Builder</title>
+<meta name="description" content="Christopher Li is a product designer and front-end developer studying HCI at UC Irvine. Previously IBM, Masimo, and Endgame.AI.">
+<script>document.documentElement.className = 'js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23141412'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23FBFAF7' font-style='italic' font-family='Georgia,serif'%3Ec%3C/text%3E%3C/svg%3E">
 </head>
-
 <body data-page="home">
+<header class="site-header">
+  <a class="brand" href="index.html">Chris Li</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html#work" data-section="work">Work</a>
+    <a href="about.html" data-section="about">About</a>
+    <a href="resume.html" data-section="resume">R&eacute;sum&eacute;</a>
+    <a href="contact.html" data-section="contact">Contact</a>
+    <a class="nav-cv" href="assets/resume/Christopher-Li-Resume.pdf" download>CV &darr;</a>
+  </nav>
+</header>
 
-  <!-- ============ HEADER / BUBBLE NAV ============ -->
-  <header class="site-header">
-    <div class="header-inner">
+<main>
+  <section class="hero" data-year="2026">
+    <svg class="hero-pointer" id="heroPointer" aria-hidden="true">
+      <path class="pt"></path><circle class="pt dot-a" r="3.5"></circle><circle class="pt dot-b" r="4.5"></circle>
+    </svg>
 
-      <a href="index.html" class="brand">chris li</a>
+    <div class="hero-copy">
+      <h1 class="hero-title">hey! i&rsquo;m <span class="name"><svg class="hint-arc" viewBox="0 0 200 26" aria-hidden="true">
+          <text x="34" y="17">hover over my name</text>
+          <path class="tail" d="M134,12 C143,11 148,15 148,23"/>
+          <path class="head" d="M144,18 L148,24 L152,18"/>
+        </svg><span class="hl" data-i="0" tabindex="0">c</span><span class="hl" data-i="1" tabindex="0">h</span><span class="hl" data-i="2" tabindex="0">r</span><span class="hl" data-i="3" tabindex="0">i</span><span class="hl" data-i="4" tabindex="0">s</span><span class="gap"></span><span class="hl" data-i="5" tabindex="0">l</span><span class="hl" data-i="6" tabindex="0">i</span>,</span><br>a designer <em>and</em><br>a builder.</h1>
 
-      <nav class="pill-nav" aria-label="Primary navigation">
-        <span class="pill-indicator" aria-hidden="true"></span>
+      <p class="hero-hint mono touch-only">tap the letters in my name</p>
 
-        <a href="index.html" class="pill-link" data-section="home">Home</a>
-        <a href="work.html" class="pill-link" data-section="work">Work</a>
-        <a href="about.html" class="pill-link" data-section="about">About</a>
-        <a href="resume.html" class="pill-link" data-section="resume">Résumé</a>
-        <a href="contact.html" class="pill-link" data-section="contact">Contact</a>
-      </nav>
+      <p class="hero-sub">I&rsquo;ve worked with IBM, Masimo, Leidos, startups, and nonprofits. Let me show you around!</p>
 
-      <a
-        class="btn-ghost header-cta"
-        href="assets/resume/Christopher-Li-Resume.pdf"
-        download
-      >
-        Download CV <span aria-hidden="true">↓</span>
-      </a>
-
-      <button
-        class="nav-toggle"
-        id="navToggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-      >
-        <span></span><span></span><span></span>
+      <button class="hero-arrow" id="heroArrow" aria-label="Scroll to my work">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v13M3.5 9.5L9 15l5.5-5.5"/></svg>
       </button>
-
     </div>
-  </header>
 
+    <div class="ring" id="ring" aria-hidden="true">
+      <figure class="orb" style="--tint:#F3D9C9">
+        <img class="orb-img" src="assets/images/hero/c.jpg" alt="" onerror="this.remove()">
+        <img class="orb-me" src="assets/images/headshot.jpg" alt="" draggable="false">
+        <figcaption class="orb-label">Content creator</figcaption>
+      </figure>
+      <figure class="orb" style="--tint:#D9E3F5">
+        <img class="orb-img" src="assets/images/hero/h.jpg" alt="" onerror="this.remove()">
+        <img class="orb-me" src="assets/images/headshot.jpg" alt="" draggable="false">
+        <figcaption class="orb-label">HCI student @ UCI</figcaption>
+      </figure>
+      <figure class="orb" style="--tint:#DCE9D6">
+        <img class="orb-img" src="assets/images/hero/r.jpg" alt="" onerror="this.remove()">
+        <img class="orb-me" src="assets/images/headshot.jpg" alt="" draggable="false">
+        <figcaption class="orb-label">Roadtrip lover</figcaption>
+      </figure>
+      <figure class="orb" style="--tint:#CFD9F7">
+        <img class="orb-img" src="assets/images/hero/i.jpg" alt="" onerror="this.remove()">
+        <img class="orb-me" src="assets/images/headshot.jpg" alt="" draggable="false">
+        <figcaption class="orb-label">Iced matcha lover</figcaption>
+      </figure>
+      <figure class="orb" style="--tint:#F6E3B8">
+        <img class="orb-img" src="assets/images/hero/s.jpg" alt="" onerror="this.remove()">
+        <img class="orb-me" src="assets/images/headshot.jpg" alt="" draggable="false">
+        <figcaption class="orb-label">SoCal foodie</figcaption>
+      </figure>
+      <figure class="orb" style="--tint:#E4D6F3">
+        <img class="orb-img" src="assets/images/hero/l.jpg" alt="" onerror="this.remove()">
+        <img class="orb-me" src="assets/images/headshot.jpg" alt="" draggable="false">
+        <figcaption class="orb-label">Leader &amp; mentor</figcaption>
+      </figure>
+      <figure class="orb" style="--tint:#F2D2D8">
+        <img class="orb-img" src="assets/images/hero/i2.jpg" alt="" onerror="this.remove()">
+        <img class="orb-me" src="assets/images/headshot.jpg" alt="" draggable="false">
+        <figcaption class="orb-label">International traveler</figcaption>
+      </figure>
+      <div class="ring-me"><div class="ring-me-card"><img class="me-base" src="assets/images/headshot.jpg" alt="" draggable="false">
+        <div class="me-slide" data-i="0" style="--tint:#F3D9C9"><img src="assets/images/hero/c.jpg" alt="" draggable="false" onerror="this.remove()"><span class="me-cap">Content creator</span></div>
+        <div class="me-slide" data-i="1" style="--tint:#D9E3F5"><img src="assets/images/hero/h.jpg" alt="" draggable="false" onerror="this.remove()"><span class="me-cap">HCI student @ UCI</span></div>
+        <div class="me-slide" data-i="2" style="--tint:#DCE9D6"><img src="assets/images/hero/r.jpg" alt="" draggable="false" onerror="this.remove()"><span class="me-cap">Roadtrip lover</span></div>
+        <div class="me-slide" data-i="3" style="--tint:#CFD9F7"><img src="assets/images/hero/i.jpg" alt="" draggable="false" onerror="this.remove()"><span class="me-cap">Iced matcha lover</span></div>
+        <div class="me-slide" data-i="4" style="--tint:#F6E3B8"><img src="assets/images/hero/s.jpg" alt="" draggable="false" onerror="this.remove()"><span class="me-cap">SoCal foodie</span></div>
+        <div class="me-slide" data-i="5" style="--tint:#E4D6F3"><img src="assets/images/hero/l.jpg" alt="" draggable="false" onerror="this.remove()"><span class="me-cap">Leader &amp; mentor</span></div>
+        <div class="me-slide" data-i="6" style="--tint:#F2D2D8"><img src="assets/images/hero/i2.jpg" alt="" draggable="false" onerror="this.remove()"><span class="me-cap">International traveler</span></div></div></div>
+    </div>
+  </section>
 
-  <main>
-
-    <!-- =========================================================
-         SECTION 1 — HERO
-         ========================================================= -->
-    <section class="hero">
-
-      <div class="hero-inner">
-
-        <div class="hero-copy" data-reveal>
-
-          <p class="hero-kicker">
-            PRODUCT DESIGN × FRONT-END
-          </p>
-
-          <h1 class="hero-title">
-            hey! i'm chris li,<br>
-            a designer <em>AND</em> a builder.
-          </h1>
-
-          <p class="hero-subtitle">
-            i've worked with ibm, masimo, leidos, startups, and nonprofits.
-            let me show you around!
-          </p>
-
-          <div class="hero-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>currently designing, building, and studying in taiwan</span>
-          </div>
-
-          <button
-            class="scroll-arrow"
-            id="scrollArrow"
-            aria-label="Scroll to see my work"
-            data-target="#projects-preview"
-          >
-            <svg
-              class="scribble-arrow"
-              viewBox="0 0 64 100"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                class="scribble-ghost"
-                d="M34 6
-                   C20 15, 45 22, 31 34
-                   C19 45, 45 53, 32 65
-                   C27 70, 29 75, 33 80"
-              />
-
-              <path
-                class="scribble-line"
-                d="M31 5
-                   C18 14, 43 22, 30 33
-                   C18 44, 43 52, 31 64
-                   C26 69, 28 75, 32 80"
-              />
-
-              <path
-                class="scribble-line scribble-head"
-                d="M19 70
-                   C24 74, 29 80, 32 88
-                   C36 79, 42 73, 48 69"
-              />
-            </svg>
-          </button>
-
-        </div>
-
-
-        <div class="hero-visual" data-reveal>
-
-          <div class="portrait-frame">
-            <img
-              src="assets/images/headshot.jpg"
-              alt="Christopher Li"
-            >
-          </div>
-
-          <div class="hero-chip chip-1">💻 react &amp; front-end</div>
-          <div class="hero-chip chip-2">🐱 cat dad</div>
-          <div class="hero-chip chip-3">🎨 figma &amp; design systems</div>
-
-        </div>
-
+  <section class="work container" id="work" data-year="2026">
+    <div class="work-head" data-reveal>
+      <h2>my open tabs</h2>
+      <span class="range">&rsquo;23&thinsp;&ndash;&thinsp;&rsquo;26</span>
+    </div>
+    <div class="work-grid">
+    <article class="project" data-reveal data-year="2026" style="--panel:#CFD9F7" id="ibm-bob"
+      data-num="Summer 2026 Internship" data-title="IBM: Bob Evaluation Dashboard" data-meta="IBM · Designer Intern, Bob AI Team · May – Aug 2026" data-desc="Redesigned IBM Bob&#x27;s AI evaluation dashboard after 10+ user interviews and 30+ synthesized findings, defining two core workflows — benchmark analysis and job-run analysis. Built both flows in React, contributed 5+ components to the Bob IDE design system, and validated the experience through usability testing before it reached 100+ internal users and 500+ runs shortly after launch.">
+      <div class="project-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="project-meta">Summer 2026 Internship</span></div>
+      <button class="project-visual" data-open aria-label="Preview IBM: Bob Evaluation Dashboard">
+        <img src="assets/images/card-ibm.png" alt="IBM: Bob Evaluation Dashboard screenshot" loading="lazy">
+      </button>
+      <div class="project-body">
+        <h3 class="project-title"><span class="co">IBM</span>: Bob Evaluation Dashboard</h3>
+        <p class="project-desc">Redesigning how teams analyze AI benchmark runs, from 10+ user interviews to a React build used by 100+ internal users.</p>
       </div>
-
-    </section>
-
-
-    <!-- =========================================================
-         SECTION 2 — MY WORK
-         ========================================================= -->
-    <section
-      id="projects-preview"
-      class="projects-preview"
-      data-reveal
-    >
-
-      <div class="projects-preview-inner">
-
-        <div class="section-head home-work-head">
-          <div>
-            <h2>my work</h2>
-          </div>
-
-          <a href="work.html" class="btn-primary btn-view-all">
-            View all work →
-          </a>
-        </div>
-
-
-        <div class="work-grid home-work-grid">
-
-          <!-- IBM -->
-          <a
-            href="work.html"
-            class="work-card"
-            style="--card-bg:#B7C4AE; --card-bg-deep:#8FA083;"
-          >
-            <div class="card-visual">
-
-              <div class="home-project-screen home-project-screen--image">
-                <img src="assets/images/ibm-bob-screenshot.png" alt="IBM Bob AI evaluation dashboard screenshot">
-              </div>
-
-
-              <div class="card-hover">
-                <span>View case study →</span>
-              </div>
-
-            </div>
-
-            <div class="card-caption">
-              <p class="card-quote">
-                Redesigned IBM Bob's AI evaluation dashboard, reaching 100+
-                internal users and 500+ runs shortly after launch.
-              </p>
-
-              <p class="card-meta">
-                IBM · BOB AI TEAM · 2026
-              </p>
-            </div>
-          </a>
-
-
-          <!-- LEIDOS -->
-          <a
-            href="work.html"
-            class="work-card"
-            style="--card-bg:#C7CBF0; --card-bg-deep:#777EC4;"
-          >
-            <div class="card-visual">
-
-              <div class="home-project-screen home-project-screen--image">
-                <img src="assets/images/leidos-persona-screenshot.png" alt="AI persona research platform chat interface screenshot">
-              </div>
-
-
-              <div class="card-hover">
-                <span>View case study →</span>
-              </div>
-
-            </div>
-
-            <div class="card-caption">
-              <p class="card-quote">
-                Built a 4-persona AI research platform on a fine-tuned LLM,
-                from Figma to a shipped React front end.
-              </p>
-
-              <p class="card-meta">
-                UCI × LEIDOS · 2026
-              </p>
-            </div>
-          </a>
-
-        </div>
-
+      <a class="project-foot project-cta" href="#ibm-bob" data-open><span>View case study</span><span class="arr">&rarr;</span></a>
+    </article>
+    <article class="project" data-reveal data-year="2026" style="--panel:#E4D6F3" id="leidos"
+      data-num="2026 UCI Capstone Project" data-title="Leidos: AI Persona Research Bot" data-meta="UCI × Leidos Capstone · Product Designer &amp; Front-End Dev · Jan – Jun 2026" data-desc="Led UI/UX and front-end development across a 5-member team, owning 3 of 5 core workflows and building ~70% of the React interface while migrating the platform from Streamlit to React. Designed and developed a 4-persona AI platform wired to a Qwen3-1.7B model fine-tuned with LoRA on 6,200 autobiographical memories, with agentic capabilities via MCP — then presented the end-to-end system to 10+ Leidos stakeholders.">
+      <div class="project-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="project-meta">2026 UCI Capstone Project</span></div>
+      <button class="project-visual" data-open aria-label="Preview Leidos: AI Persona Research Bot">
+        <img src="assets/images/card-leidos.png" alt="Leidos: AI Persona Research Bot screenshot" loading="lazy">
+      </button>
+      <div class="project-body">
+        <h3 class="project-title"><span class="co">Leidos</span>: AI Persona Research Bot</h3>
+        <p class="project-desc">A 4-persona AI platform on a fine-tuned LLM, taken from Figma to a React front end for UCI &times; Leidos.</p>
       </div>
+      <a class="project-foot project-cta" href="#leidos" data-open><span>View case study</span><span class="arr">&rarr;</span></a>
+    </article>
+    <article class="project" data-reveal data-year="2025" style="--panel:#F6CDBE" id="masimo"
+      data-num="Summer 2025 Internship" data-title="Masimo: Pulse Oximetry Device Iterations" data-meta="Masimo · UI/UX Design, Engineering Intern · Jun – Aug 2025" data-desc="Designed and shipped 3 major device iterations, 50+ screens each, translating clinical workflows and product requirements into production-ready interfaces for pulse oximetry products. Introduced detailed UI flow maps to clarify product logic, interaction states, and implementation requirements across 2+ engineering teams.">
+      <div class="project-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="project-meta">Summer 2025 Internship</span></div>
+      <button class="project-visual" data-open aria-label="Preview Masimo: Pulse Oximetry Device Iterations">
+        <img src="assets/images/card-masimo.png" alt="Masimo: Pulse Oximetry Device Iterations screenshot" loading="lazy">
+      </button>
+      <div class="project-body">
+        <h3 class="project-title"><span class="co">Masimo</span>: Pulse Oximetry Device Iterations</h3>
+        <p class="project-desc">Three shipped device iterations, 50+ screens each, turning clinical workflows into production-ready UI at Masimo.</p>
+      </div>
+      <a class="project-foot project-cta" href="#masimo" data-open><span>View case study</span><span class="arr">&rarr;</span></a>
+    </article>
+    <article class="project" data-reveal data-year="2025" style="--panel:#EADFC4" id="endgame"
+      data-num="Spring 2025 Internship" data-title="Endgame.AI: A New Chess Platform" data-meta="Endgame.AI (Startup) · UI/UX Design Intern · Mar – Aug 2025" data-desc="Joined as a founding design team member, establishing the product&#x27;s visual direction and building 2+ scalable brand and UI libraries. Worked directly with the CEO and 15+ engineers, introducing weekly cross-functional design syncs and 3+ UI flow maps to improve alignment, handoff, and implementation.">
+      <div class="project-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="project-meta">Spring 2025 Internship</span></div>
+      <button class="project-visual" data-open aria-label="Preview Endgame.AI: A New Chess Platform">
+        <img src="assets/images/card-endgame.png" alt="Endgame.AI: A New Chess Platform screenshot" loading="lazy">
+      </button>
+      <div class="project-body">
+        <h3 class="project-title"><span class="co">Endgame.AI</span>: A New Chess Platform</h3>
+        <p class="project-desc">Setting the visual direction for an early-stage startup as a founding design hire.</p>
+      </div>
+      <a class="project-foot project-cta" href="#endgame" data-open><span>View case study</span><span class="arr">&rarr;</span></a>
+    </article>
+    <article class="project" data-reveal data-year="2024" style="--panel:#D8E6D3" id="yucare"
+      data-num="Spring 2024 Project in Human-Computer Interaction" data-title="YUCare: Accessible Urgent Care" data-meta="Personal Project · Product Designer · Research &amp; Prototyping" data-desc="Surveyed 50+ patients and healthcare staff to identify pain points across the urgent-care experience, then translated findings into features focused on patient-provider communication and transparency. Designed 20+ wireframes and 5 interactive Figma prototypes, iterating through usability feedback into a WCAG-aligned design system for an accessible healthcare experience.">
+      <div class="project-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="project-meta">Spring 2024 Project in Human-Computer Interaction</span></div>
+      <button class="project-visual" data-open aria-label="Preview YUCare: Accessible Urgent Care">
+        <img src="assets/images/card-yucare.png" alt="YUCare: Accessible Urgent Care screenshot" loading="lazy">
+      </button>
+      <div class="project-body">
+        <h3 class="project-title"><span class="co">YUCare</span>: Accessible Urgent Care</h3>
+        <p class="project-desc">A WCAG-aligned urgent-care experience designed from 50+ patient and staff survey responses.</p>
+      </div>
+      <a class="project-foot project-cta" href="#yucare" data-open><span>View case study</span><span class="arr">&rarr;</span></a>
+    </article>
+    <article class="project" data-reveal data-year="2023" style="--panel:#CFD9F7" id="zotconnect"
+      data-num="Winter 2023 IrvineHacks Hackathon" data-title="ZotConnect: Reinventing How Professors &amp;amp; Students Connect" data-meta="Hackathon · Best Overall (100+ teams)" data-desc="Built a research-opportunity platform featuring a generative-AI résumé critique tool powered by Google Cloud APIs — won Best Overall against 100+ competing teams.">
+      <div class="project-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="project-meta">Winter 2023 IrvineHacks Hackathon</span></div>
+      <button class="project-visual" data-open aria-label="Preview ZotConnect: Reinventing How Professors &amp;amp; Students Connect">
+        <img src="assets/images/card-zotconnect.png" alt="ZotConnect: Reinventing How Professors &amp; Students Connect screenshot" loading="lazy">
+      </button>
+      <div class="project-body">
+        <h3 class="project-title"><span class="co">ZotConnect</span>: Reinventing How Professors &amp; Students Connect</h3>
+        <p class="project-desc">Won Best Overall out of 100+ teams with an AI-powered resume critique tool for research opportunities.</p>
+      </div>
+      <a class="project-foot project-cta" href="#zotconnect" data-open><span>View case study</span><span class="arr">&rarr;</span></a>
+    </article>
+    </div>
+  </section>
 
-    </section>
+</main>
 
+<footer class="site-footer">
+  <span>&copy; <span id="footYear">2026</span> Christopher Li &middot; Irvine, CA</span>
+  <a href="contact.html">Get in touch &rarr;</a>
+</footer>
 
-    <!-- ============ EXPLORE STRIP ============ -->
-    <section id="explore" class="explore-strip" data-reveal>
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" aria-label="Close preview">&times;</button>
+    <div class="modal-visual" id="modalVisual" hidden></div>
+    <div class="modal-body">
+      <span class="eyebrow" id="modalNum"></span>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-meta" id="modalMeta"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+    </div>
+  </div>
+</div>
 
-      <a class="explore-card" href="work.html">
-        <span class="explore-card-title">See my work</span>
-        <span class="explore-card-arrow">→</span>
-      </a>
-
-      <a class="explore-card" href="about.html">
-        <span class="explore-card-title">Get to know me</span>
-        <span class="explore-card-arrow">→</span>
-      </a>
-
-      <a class="explore-card" href="resume.html">
-        <span class="explore-card-title">Read my resume!</span>
-        <span class="explore-card-arrow">→</span>
-      </a>
-
-    </section>
-
-  </main>
-
-
-  <footer class="site-footer-mini">
-    <span>© 2026 Christopher Li · Irvine, CA</span>
-    <a href="contact.html" class="footer-mini-link">Get in touch →</a>
-  </footer>
-
-
-  <script src="js/main.js?v=5"></script>
-
+<script src="js/main.js"></script>
 </body>
 </html>
