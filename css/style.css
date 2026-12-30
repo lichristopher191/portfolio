@@ -89,21 +89,55 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rail-thumb {
   position: absolute; left: 0; right: 0; top: 0;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 6px 0 8px;
-  background: var(--bg); color: var(--ink);
+  padding: 22px 0 8px;
+  background: transparent; color: var(--ink);
   pointer-events: none;
   will-change: transform;
 }
-.rail-sprite { display: block; width: 54px; height: 54px; image-rendering: pixelated; image-rendering: crisp-edges; }
-.rail-year {
-  display: grid; grid-template-columns: repeat(4, 1ch); column-gap: .12em;
-  font-family: var(--font-mono); font-size: 10px; font-weight: 500; line-height: 1;
-  font-variant-numeric: tabular-nums;
-  opacity: .5; transition: opacity .8s ease;
+.rail-sprite {
+  --s: 54px; --flip: 1;
+  display: block; width: var(--s); height: var(--s);
+  background: url(../assets/images/scroll-sprite-walk.png) 0 0 / calc(var(--s) * 4) var(--s) no-repeat;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  transform: scaleX(var(--flip));
 }
-.rail:hover .rail-year, .rail.is-active .rail-year, .rail:focus-visible .rail-year { opacity: 1; transition-duration: .12s; }
-.rail-digit { position: relative; display: block; height: 1em; width: 1ch; overflow: hidden; }
-.rail-digit span { position: absolute; inset: 0; display: block; text-align: center; }
+.rail[data-dir="up"] .rail-sprite { --flip: -1; }
+.rail.is-walking .rail-sprite { animation: sprite-walk .44s steps(4) infinite, sprite-bob .22s steps(2) infinite; }
+.rail.is-walking[data-dir="up"] .rail-sprite { animation-direction: reverse, normal; }
+@keyframes sprite-walk { to { background-position-x: calc(var(--s) * -4); } }
+@keyframes sprite-bob {
+  0%   { transform: scaleX(var(--flip)) translateY(0); }
+  50%  { transform: scaleX(var(--flip)) translateY(-2px) rotate(calc(var(--flip) * 3deg)); }
+  100% { transform: scaleX(var(--flip)) translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .rail.is-walking .rail-sprite { animation: none; } }
+/* zzz: floats up from his head while he's standing still */
+.rail-zzz { position: absolute; top: 14px; left: 50%; width: 0; height: 0; pointer-events: none;
+  opacity: 1; transition: opacity .5s ease .5s; }
+.rail.is-walking .rail-zzz { opacity: 0; transition: opacity .12s ease 0s; }
+.rail-zzz i {
+  position: absolute; left: 9px; top: 0;
+  font-family: var(--font-body); font-weight: 700; font-size: 9px; line-height: 1; text-transform: uppercase; font-style: normal; color: var(--ink);
+  opacity: 0; animation: zzz 2.7s linear infinite;
+}
+.rail-zzz i:nth-child(2) { animation-delay: .9s; font-size: 11px; }
+.rail-zzz i:nth-child(3) { animation-delay: 1.8s; font-size: 13px; }
+@keyframes zzz {
+  0%   { opacity: 0; transform: translate(0, 4px) rotate(-8deg); }
+  20%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -14px) rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) { .rail-zzz i { animation: none; opacity: 1; } .rail-zzz i:nth-child(n+2) { display: none; } }
+/* footprints left behind while walking */
+.rail-foot {
+  position: absolute; width: 10px; height: 12px; margin: -6px 0 0 -5px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 6' shape-rendering='crispEdges'%3E%3Cg fill='%23141412'%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='0' y='1' width='5' height='2'/%3E%3Crect x='1' y='0' width='3' height='1'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  image-rendering: pixelated; opacity: 0;
+  animation: foot 1s ease-out forwards;
+}
+.rail-foot.up { transform: scaleY(-1); }
+@keyframes foot { 0% { opacity: .75; } 100% { opacity: 0; } }
 .rail-ticks { position: absolute; inset: var(--head-h) 0 0 0; pointer-events: none; }
 .rail-tick { position: absolute; right: 0; width: 8px; height: 1px; background: var(--soft); }
 
@@ -402,9 +436,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .exp-dates { grid-column: 2; }
   .site-nav .nav-cv { display: none; }
   .brand { font-size: 12px; }
-  .rail-year { font-size: 8px; }
-  .rail-sprite { width: 27px; height: 27px; }
-  .rail-thumb { padding: 4px 0 5px; }
+  .rail-sprite { --s: 27px; }
+  .rail-zzz { top: 8px; }
+  .rail-zzz i { font-size: 7px; } .rail-zzz i:nth-child(2) { font-size: 8px; } .rail-zzz i:nth-child(3) { font-size: 9px; }
+  .rail-foot { width: 6px; height: 7px; margin: -3px 0 0 -3px; }
+  .rail-thumb { padding: 15px 0 5px; }
 }
 @media (max-width: 520px) {
   .site-nav { gap: 12px; }

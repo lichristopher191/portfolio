@@ -29,66 +29,70 @@
     rail.tabIndex = 0;
     rail.innerHTML =
       '<div class="rail-ticks"></div>' +
-      '<div class="rail-thumb"><img class="rail-sprite" src="assets/images/scroll-sprite.png" alt="" aria-hidden="true" draggable="false">' +
-      '<div class="rail-year" aria-hidden="true">' +
-      '<span class="rail-digit"><span>2</span></span><span class="rail-digit"><span>0</span></span>' +
-      '<span class="rail-digit"><span>2</span></span><span class="rail-digit"><span>6</span></span>' +
-      '</div></div>';
+      '<div class="rail-thumb"><span class="rail-zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="rail-sprite" aria-hidden="true"></span></div>';
     document.body.appendChild(rail);
 
     var thumb = rail.querySelector('.rail-thumb');
-    var digits = Array.prototype.slice.call(rail.querySelectorAll('.rail-digit'));
+    var sprite = rail.querySelector('.rail-sprite');
     var ticksWrap = rail.querySelector('.rail-ticks');
     var yearEls = Array.prototype.slice.call(document.querySelectorAll('[data-year]'))
       .filter(function (el) { return /^\d{4}$/.test(el.dataset.year); });
-    var shown = digits.map(function (d) { return d.firstElementChild.textContent; }).join('');
-    var activeTimer = null;
+    var activeTimer = null, walkTimer = null, lastY = window.scrollY;
     var ticking = false;
+
+    // sprite walks while the page moves: forward going down, backward (mirrored, frames reversed) going up
+    function walk() {
+      if (reduceMotion) return;
+      var y = window.scrollY;
+      if (y !== lastY) rail.dataset.dir = y > lastY ? 'down' : 'up';
+      lastY = y;
+      rail.classList.add('is-walking');
+      clearTimeout(walkTimer);
+      walkTimer = setTimeout(function () { rail.classList.remove('is-walking'); }, 160);
+    }
 
     function maxScroll() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
     function trackSpace() { return Math.max(0, rail.clientHeight - thumb.offsetHeight); }
 
-    function setYear(year) {
-      if (year === shown) return;
-      var next = year.split('');
-      digits.forEach(function (cell, i) {
-        var old = cell.firstElementChild;
-        if (old.textContent === next[i]) return;
-        if (reduceMotion || !old.animate) { old.textContent = next[i]; return; }
-        var incoming = document.createElement('span');
-        incoming.textContent = next[i];
-        cell.appendChild(incoming);
-        var opts = { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards', delay: i * 40 };
-        var dir = parseInt(year, 10) > parseInt(shown, 10) ? 1 : -1;   // scrolling forward in the list = older years
-        old.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + (-100 * dir) + '%)' }], opts);
-        var anim = incoming.animate([{ transform: 'translateY(' + (100 * dir) + '%)' }, { transform: 'translateY(0)' }], opts);
-        anim.onfinish = function () { if (old.parentNode) old.remove(); incoming.style.transform = 'none'; };
-      });
-      shown = year;
-    }
-
-    function currentYear() {
-      if (!yearEls.length) return shown;
-      var line = window.innerHeight * 0.45, pick = yearEls[0];
-      for (var i = 0; i < yearEls.length; i++) {
-        if (yearEls[i].getBoundingClientRect().top <= line) pick = yearEls[i]; else break;
+    // footprints: one print every STEP px of travel, alternating feet, fading out behind him
+    var STEP = 30, travelled = 30, prevTop = null, footSide = 1;   // half as many prints as before; the first lands instantly
+    function leaveSteps(top) {
+      if (prevTop === null) { prevTop = top; return; }
+      var d = top - prevTop;
+      prevTop = top;
+      if (reduceMotion || !d) return;
+      var dirDown = d > 0;
+      STEP = Math.max(14, sprite.offsetHeight * 0.55);
+      travelled += Math.abs(d);
+      var feetY = sprite.offsetTop + sprite.offsetHeight * 0.86;
+      while (travelled >= STEP) {
+        travelled -= STEP;
+        var f = document.createElement('i');
+        f.className = 'rail-foot' + (dirDown ? '' : ' up');
+        var y = top - (dirDown ? 1 : -1) * travelled + feetY;      // where his feet were at that moment
+        f.style.top = y.toFixed(1) + 'px';
+        f.style.left = 'calc(50% + ' + (footSide * 8) + 'px)';
+        footSide = -footSide;
+        f.addEventListener('animationend', function () { this.remove(); });
+        rail.insertBefore(f, thumb);
       }
-      return pick.dataset.year;
     }
 
     function update() {
       ticking = false;
       var max = maxScroll();
       var p = max ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      thumb.style.transform = 'translateY(' + (p * trackSpace()).toFixed(1) + 'px)';
+      var top = p * trackSpace();
+      thumb.style.transform = 'translateY(' + top.toFixed(1) + 'px)';
+      leaveSteps(top);
       rail.setAttribute('aria-valuenow', String(Math.round(p * 100)));
-      setYear(currentYear());
     }
     function onScroll() {
+      walk();
       rail.classList.add('is-active');
       clearTimeout(activeTimer);
       activeTimer = setTimeout(function () { if (!dragging) rail.classList.remove('is-active'); }, 700);
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      update();   // synchronous: thumb and footprints move in the same frame as the scroll
     }
 
     // small tick marks, one per tagged year change, so the rail "knows" the page
